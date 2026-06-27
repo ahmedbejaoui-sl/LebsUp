@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LebsUp — Styling Canvas</title>
+<link rel="stylesheet" href="cloth.css" />
+</head>
+<body>
+
+<!-- AI CHATBOT -->
+<script>
+(function(){
+if(!window.chatbase||window.chatbase("getState")!=="initialized"){
+window.chatbase=(...arguments)=>{
+if(!window.chatbase.q){window.chatbase.q=[]}
+window.chatbase.q.push(arguments)};
+window.chatbase=new Proxy(window.chatbase,{
+get(target,prop){
+if(prop==="q"){return target.q}
+return(...args)=>target(prop,...args)}
+})}
+const onLoad=function(){
+const script=document.createElement("script");
+script.src="https://www.chatbase.co/embed.min.js";
+script.id="LS2KVmzHWVN2kgswZxhPe";
+script.domain="www.chatbase.co";
+document.body.appendChild(script)
+};
+if(document.readyState==="complete"){onLoad()}
+else{window.addEventListener("load",onLoad)}
+})();
+</script>
+
+<!-- HEADER -->
+<header class="header">
+  <p class="header-eyebrow">Curate · Style · Express</p>
+  <h1>Lebs<em>Up</em></h1>
+  <p class="header-sub">Your personal styling canvas</p>
+</header>
+
+<div class="divider"><div class="divider-dot"></div></div>
+
+<!-- CONTROLS -->
+<div class="controls">
+  <button class="category-pill active" data-cat="hats">
+    <span class="pill-icon">🎩</span> Hat
+  </button>
+  <button class="category-pill" data-cat="shirts">
+    <span class="pill-icon">👔</span> Shirt
+  </button>
+  <button class="category-pill" data-cat="pants">
+    <span class="pill-icon">👖</span> Pants
+  </button>
+  <button class="category-pill" data-cat="shoes">
+    <span class="pill-icon">👟</span> Shoes
+  </button>
+  <button class="btn-upload" id="uploadBtn">📸 Upload</button>
+  <button class="btn-url" id="urlBtn">🔗 Link</button>
+</div>
+
+<input type="file" id="fileInput" accept="image/*" hidden />
+
+<!-- CANVAS -->
+<main class="canvas-wrapper">
+
+  <div class="canvas-section" id="section-hats">
+    <div class="section-label">
+      <span class="section-label-name">🎩 Headwear</span>
+      <span class="section-count" id="count-hats">0 pieces</span>
+    </div>
+    <div class="canvas-row" id="row-hats">
+      <div class="empty-state">
+        <span class="empty-icon">🎩</span>
+        <span class="empty-text">Add headwear</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="canvas-section" id="section-shirts">
+    <div class="section-label">
+      <span class="section-label-name">👔 Tops</span>
+      <span class="section-count" id="count-shirts">0 pieces</span>
+    </div>
+    <div class="canvas-row" id="row-shirts">
+      <div class="empty-state">
+        <span class="empty-icon">👔</span>
+        <span class="empty-text">Add a top</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="canvas-section" id="section-pants">
+    <div class="section-label">
+      <span class="section-label-name">👖 Bottoms</span>
+      <span class="section-count" id="count-pants">0 pieces</span>
+    </div>
+    <div class="canvas-row" id="row-pants">
+      <div class="empty-state">
+        <span class="empty-icon">👖</span>
+        <span class="empty-text">Add bottoms</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="canvas-section" id="section-shoes">
+    <div class="section-label">
+      <span class="section-label-name">👟 Footwear</span>
+      <span class="section-count" id="count-shoes">0 pieces</span>
+    </div>
+    <div class="canvas-row" id="row-shoes">
+      <div class="empty-state">
+        <span class="empty-icon">👟</span>
+        <span class="empty-text">Add footwear</span>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- SAVE LOOK BUTTON -->
+<div class="look-bar">
+  <button class="btn-look" id="saveLookBtn">✦ Save This Look</button>
+</div>
+
+<!-- NAME MODAL (used for both upload & url) -->
+<div id="nameModal" class="modal-overlay">
+  <div class="modal-box">
+    <p class="modal-title" id="modalTitle">Add Piece</p>
+    <div class="modal-field">
+      <label>Piece Name</label>
+      <input type="text" id="pieceName" placeholder="e.g. Vintage Levi Jacket" />
+    </div>
+    <div class="modal-field" id="urlField">
+      <label>Image URL</label>
+      <input type="url" id="imageURL" placeholder="Paste image link here" />
+    </div>
+    <div class="modal-actions">
+      <button class="modal-cancel" id="cancelModal">Cancel</button>
+      <button class="modal-confirm" id="confirmModal">Add to Canvas</button>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">LebsUp · Style is everything</footer>
+
+<script src="cloth.js"></script>
+</body>
+</html>
